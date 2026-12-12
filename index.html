@@ -63,6 +63,15 @@ footer .logo{width:80px;height:80px}
 .guide strong{display:block;font-size:clamp(28px,5vw,40px);color:#ffd35e;font-family:Georgia,serif;margin:8px 0}
 .badge{display:inline-block;margin:6px 0 10px;padding:4px 18px;border-radius:30px;background:#ffd35e;color:#231900;font-weight:bold}
 @keyframes gold{from{box-shadow:0 0 12px rgba(255,211,94,.25)}to{box-shadow:0 0 45px rgba(255,211,94,.6)}}
+.icon{stroke:#fff;border:0;background:linear-gradient(135deg,var(--a,#22d3ee),var(--b,#2563eb));box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.card:nth-child(1) .icon{--a:#c084fc;--b:#7c3aed}
+.card:nth-child(2) .icon{--a:#fb923c;--b:#ea580c}
+.card:nth-child(3) .icon{--a:#38bdf8;--b:#2563eb}
+.card:nth-child(4) .icon{--a:#f472b6;--b:#db2777}
+.card:nth-child(5) .icon{--a:#4ade80;--b:#059669}
+.conclusion{line-height:1.9;color:#dcebf3;border-top:4px solid var(--cyan)}
+.conclusion p{margin-bottom:15px}
+.conclusion p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -90,7 +99,6 @@ footer .logo{width:80px;height:80px}
     <h1>Automatic Flood <span>Monitoring &amp; Warning System</span></h1>
     <p>An IoT-based flood monitoring prototype designed to continuously monitor water conditions, identify rising flood risk and provide timely warnings.</p>
     <div class="pill">Electrical &amp; Electronics Engineering</div>
-    <div class="pill">CSVTU Bhilai</div>
   </div>
 </header>
 
@@ -155,6 +163,14 @@ footer .logo{width:80px;height:80px}
     <div class="panel card alert"><h3 class="green">Safe - Green</h3><p>Green LED remains ON and the buzzer stays silent. Routine data is sent to the dashboard.</p></div>
     <div class="panel card alert"><h3 class="yellow">Warning - Yellow</h3><p>Yellow LED illuminates, intermittent buzzer beeps and an advisory alert is generated.</p></div>
     <div class="panel card alert"><h3 class="red">Critical - Red</h3><p>Red LED flashes, the buzzer sounds continuously and a high-priority notification is sent.</p></div>
+  </div>
+</section>
+<section id="conclusion" class="reveal">
+  <div class="heading"><small>Summary</small><h2>Conclusion</h2></div>
+  <div class="panel conclusion">
+    <p>The IoT-Based Automated Flood Monitoring and Warning System provides an efficient and cost-effective solution for monitoring rising water levels and generating early flood warnings. The main aim of this project is to reduce the delays associated with traditional manual monitoring methods through automation and IoT technology.</p>
+    <p>The system uses an ESP32 microcontroller as its main controlling unit. An HC-SR04 ultrasonic sensor measures the water level, while a rain sensor detects rainfall conditions. The ESP32 processes the collected data and identifies normal, warning, and critical flood conditions using predefined threshold values. Based on these conditions, the system activates LEDs and a buzzer and displays information on a 16×2 LCD. Wi-Fi connectivity also allows users to monitor system information remotely through an IoT dashboard.</p>
+    <p>This project demonstrates the importance of smart technology in flood monitoring and early warning. In the future, it can be improved by adding solar power, waterproof sensors, and long-range communication. Overall, this system can support timely warnings, improve public safety, and contribute to better flood management.</p>
   </div>
 </section>
 </main>

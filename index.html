@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flood Monitoring System | Capstone Project</title>
+
+<style>
+:root {
+  --cyan: #45d6e8;
+  --navy: #071b31;
+  --glass: rgba(10,37,61,.75);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg,#061525,#092d4a,#061a30);
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    radial-gradient(circle,#5ce4ef 1px,transparent 2px);
+  background-size: 90px 90px;
+  animation: stars 15s linear infinite;
+}
+
+@keyframes stars {
+  to { background-position: 180px 180px; }
+}
+
+/* Hero section */
+header {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  background:
+    linear-gradient(rgba(3,18,34,.55),#071b31),
+    url("https://images.unsplash.com/photo-1547683905-f686c993914b?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+}
+
+nav h3 {
+  color: var(--cyan);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  max-width: 900px;
+  animation: rise 1.2s ease;
+}
+
+.hero h1 {
+  font-size: clamp(38px,6vw,75px);
+  margin: 25px 0;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: var(--cyan);
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #d4eaf3;
+}
+
+.pill {
+  display: inline-block;
+  margin: 25px 5px;
+  padding: 12px 18px;
+  border: 1px solid var(--cyan);
+  border-radius: 30px;
+  background: rgba(0,0,0,.25);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main content */
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 60px 22px;
+}
+
+section {
+  margin: 70px 0;
+  scroll-margin-top: 30px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading h2 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.heading p {
+  color: #b6cbd8;
+  line-height: 1.7;
+}
+
+.heading small {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Glass cards */
+.panel {
+  background: var(--glass);
+  border: 1px solid rgba(160,225,242,.2);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  backdrop-filter: blur(12px);
+}
+
+/* Students */
+.students {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.student {
+  text-align: center;
+  transition: .4s;
+}
+
+.student:hover {
+  transform: translateY(-10px);
+  border-color: var(--cyan);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  color: #06243a;
+  background: linear-gradient(135deg,#8ef1f5,#3a9ecb);
+}
+
+.student h3 {
+  margin-bottom: 10px;
+}
+
+.student p {
+  color: #b6cbd8;
+}
+
+.supervisor {
+  text-align: center;
+  margin-top: 25px;
+  line-height: 1.8;
+  color: #c6dce7;
+}
+
+/* Project introduction */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.copy {
+  line-height: 1.9;
+  color: #c9dce7;
+}
+
+.copy p {
+  margin-bottom: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(40,135,169,.15);
+  border: 1px solid rgba(160,225,242,.2);
+}
+
+.stat h2 {
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+/* Components */
+.components {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.component {
+  transition: .3s;
+}
+
+.component:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+}
+
+.component h3 {
+  margin: 12px 0;
+}
+
+.component p {
+  color: #b6cbd8;
+  line-height: 1.7;
+}
+
+.icon {
+  font-size: 32px;
+}
+
+/* Working process */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px;
+}
+
+.step {
+  text-align: center;
+  padding: 20px 12px;
+  border: 1px solid rgba(160,225,242,.2);
+  border-radius: 15px;
+  background: rgba(12,53,82,.8);
+}
+
+.step h3 {
+  color: var(--cyan);
+  margin: 12px 0;
+}
+
+.step p {
+  color: #b6cbd8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Alert levels */
+.alerts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.alert h3 {
+  margin-bottom: 15px;
+}
+
+.alert p {
+  color: #b6cbd8;
+  line-height: 1.7;
+}
+
+.green { color: #5be69a; }
+.yellow { color: #ffd35e; }
+.red { color: #ff6b76; }
+
+/* Scroll animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #8eafc0;
+  border-top: 1px solid rgba(160,225,242,.2);
+}
+
+/* Mobile responsive */
+@media(max-width:800px) {
+  .students,
+  .components,
+  .alerts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:520px) {
+  .students,
+  .components,
+  .alerts {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    padding: 18px 5%;
+  }
+
+  nav div:last-child {
+    display: none;
+  }
+
+  .heading h2 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+
+<nav>
+  <h3>FLOODGUARD</h3>
+  <div>
+    <a href="#students">Students</a>
+    <a href="#project">Project</a>
+    <a href="#system">Working</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>
+    Automatic Flood<br>
+    <span>Monitoring & Warning System</span>
+  </h1>
+
+  <p>
+    An IoT-based flood monitoring prototype designed
+    to continuously monitor water conditions,
+    identify rising flood risk and provide timely warnings.
+  </p>
+
+  <div class="pill">Electrical & Electronics Engineering</div>
+  <div class="pill">BIT Durg | CSVTU Bhilai</div>
+</div>
+
+</header>
+
+<main>
+
+<!-- STUDENTS SECTION -->
+<section id="students" class="reveal">
+
+<div class="heading">
+  <small>Project Team</small>
+  <h2>Meet the Students</h2>
+  <p>Capstone Project Phase I</p>
+</div>
+
+<div class="students">
+
+<div class="panel student">
+  <div class="avatar">AY</div>
+  <h3>Amit Yadav</h3>
+  <p>Project Student</p>
+</div>
+
+<div class="panel student">
+  <div class="avatar">DS</div>
+  <h3>Deepak Sahu</h3>
+  <p>Project Student</p>
+</div>
+
+<div class="panel student">
+  <div class="avatar">DS</div>
+  <h3>Dipanshu Sharma</h3>
+  <p>Project Student</p>
+</div>
+
+</div>
+
+<div class="supervisor">
+  Under the Guidance of<br>
+  <strong>Dr. Surekha Bhusnur</strong><br>
+  Department of Electrical and Electronics Engineering
+</div>
+
+</section>
+
+<!-- PROJECT INTRODUCTION -->
+<section id="project" class="reveal">
+
+<div class="heading">
+  <small>About the Project</small>
+  <h2>Introduction</h2>
+  <p>Why flood monitoring is important</p>
+</div>
+
+<div class="intro-grid">
+
+<div class="panel copy">
+
+<p>
+Flooding is a frequent and damaging natural disaster.
+Heavy rainfall, overflowing rivers, rapid changes in
+water flow and inadequate drainage can cause water
+levels to rise and affect homes, agriculture, roads
+and infrastructure.
+</p>
+
+<p>
+Traditional monitoring often depends on manual
+observation and periodic measurements. During severe
+weather, this can delay the detection and communication
+of dangerous water-level changes.
+</p>
+
+<p>
+<strong>The proposed system</strong> combines sensors,
+an ESP32 microcontroller and Internet of Things (IoT)
+connectivity in one prototype. It measures water level,
+flow rate, rainfall, temperature and humidity.
+The ESP32 processes these readings and activates
+suitable warnings.
+</p>
+
+</div>
+
+<div class="panel stats">
+
+<div class="stat">
+  <h2>ESP32</h2>
+  Central processing unit
+</div>
+
+<div class="stat">
+  <h2>4+</h2>
+  Monitoring inputs
+</div>
+
+<div class="stat">
+  <h2>3</h2>
+  Warning levels
+</div>
+
+<div class="stat">
+  <h2>IoT</h2>
+  Remote monitoring
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="reveal">
+
+<div class="heading">
+  <small>Project Hardware</small>
+  <h2>Main Components</h2>
+  <p>Important hardware used in the proposed system</p>
+</div>
+
+<div class="components">
+
+<div class="panel component">
+  <div class="icon">🧠</div>
+  <h3>ESP32 DevKit V1</h3>
+  <p>Processes sensor readings and provides Wi-Fi connectivity.</p>
+</div>
+
+<div class="panel component">
+  <div class="icon">📡</div>
+  <h3>HC-SR04 Ultrasonic Sensor</h3>
+  <p>Measures distance to the water surface and helps calculate water level.</p>
+</div>
+
+<div class="panel component">
+  <div class="icon">🌧️</div>
+  <h3>Raindrop Sensor</h3>
+  <p>Detects rainfall conditions in the surrounding environment.</p>
+</div>
+
+<div class="panel component">
+  <div class="icon">💧</div>
+  <h3>YF-S201 Flow Sensor</h3>
+  <p>Measures water flow using Hall-effect pulse output.</p>
+</div>
+
+<div class="panel component">
+  <div class="icon">🌡️</div>
+  <h3>DHT11 Sensor</h3>
+  <p>Measures temperature and relative humidity.</p>
+</div>
+
+<div class="panel component">
+  <div class="icon">🔔</div>
+  <h3>LCD, LEDs & Buzzer</h3>
+  <p>Displays readings and provides local warning signals.</p>
+</div>
+
+</div>
+</section>
+
+<!-- WORKING -->
+<section id="system" class="reveal">
+
+<div class="heading">
+  <small>System Operation</small>
+  <h2>How the System Works</h2>
+  <p>Step-by-step operation of the flood monitoring prototype</p>
+</div>
+
+<div class="panel flow">
+
+<div class="step">
+  <div class="icon">📥</div>
+  <h3>1. Sense</h3>
+  <p>Collect water level, flow, rainfall and weather readings.</p>
+</div>
+
+<div class="step">
+  <div class="icon">⚙️</div>
+  <h3>2. Process</h3>
+  <p>ESP32 evaluates the sensor readings.</p>
+</div>
+
+<div class="step">
+  <div class="icon">🚦</div>
+  <h3>3. Classify</h3>
+  <p>Identifies Safe, Warning or Critical status.</p>
+</div>
+
+<div class="step">
+  <div class="icon">📟</div>
+  <h3>4. Alert</h3>
+  <p>Updates LCD, LEDs and buzzer.</p>
+</div>
+
+<div class="step">
+  <div class="icon">☁️</div>
+  <h3>5. Notify</h3>
+  <p>Sends information to the IoT dashboard.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ALERT LEVELS -->
+<section class="reveal">
+
+<div class="heading">
+  <small>Warning System</small>
+  <h2>Flood Status Levels</h2>
+  <p>Three levels of water-level monitoring</p>
+</div>
+
+<div class="alerts">
+
+<div class="panel alert">
+  <h3 class="green">● Safe - Green</h3>
+  <p>Green LED remains ON and the buzzer stays silent.
+  Routine data is sent to the dashboard.</p>
+</div>
+
+<div class="panel alert">
+  <h3 class="yellow">● Warning - Yellow</h3>
+  <p>Yellow LED illuminates, intermittent buzzer
+  beeps and an advisory alert is generated.</p>
+</div>
+
+<div class="panel alert">
+  <h3 class="red">● Critical - Red</h3>
+  <p>Red LED flashes, the buzzer sounds continuously
+  and a high-priority notification is sent.</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+Capstone Project Phase I<br>
+Department of Electrical and Electronics Engineering<br>
+Bhilai Institute of Technology, Durg | CSVTU Bhilai
+</footer>
+
+<script>
+// Animate sections when they enter the screen
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>

@@ -72,12 +72,27 @@ footer .logo{width:80px;height:80px}
 .conclusion{line-height:1.9;color:#dcebf3;border-top:4px solid var(--cyan)}
 .conclusion p{margin-bottom:15px}
 .conclusion p:last-child{margin-bottom:0}
+.card:nth-child(6) .icon{--a:#fde047;--b:#d97706}
+.steps{display:grid;gap:14px;max-width:760px;margin:auto}
+.step{padding:0}
+.step:hover{transform:none}
+.step button{width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;background:none;border:0;color:#fff;font:bold 18px Arial,sans-serif;text-align:left;cursor:pointer}
+.step button .icon{margin:0;flex:none}
+.step button span{flex:1}
+.step b{color:var(--cyan);font-size:22px;transition:transform .4s}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s,visibility .45s}
+.more>div{overflow:hidden}
+.more p{padding:0 22px 20px}
+.step.open{border-color:var(--cyan)}
+.step.open .more{grid-template-rows:1fr;visibility:visible}
+.step.open b{transform:rotate(180deg)}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="led" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.500a6 6 0 117 0c-.8.7-1 1.500-1 3.500h-5c0-2-.2-2.800-1-3.500z"/></symbol>
   <symbol id="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
   <symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 000 8M16 8a6 6 0 010 8M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></symbol>
   <symbol id="rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 010-8 6 6 0 0111 2 3 3 0 010 6M8 18l-1 3M13 18l-1 3M18 18l-1 3"/></symbol>
@@ -138,22 +153,39 @@ footer .logo{width:80px;height:80px}
 
 <section class="reveal">
   <div class="heading"><small>Project Hardware</small><h2>Main Components</h2><p>Important hardware used in the proposed system</p></div>
-  <div class="grid four">
+  <div class="grid three">
     <div class="panel card"><svg class="icon"><use href="#chip"/></svg><h3>ESP32 DevKit V1</h3><p>Processes sensor readings and provides Wi-Fi connectivity.</p></div>
     <div class="panel card"><svg class="icon"><use href="#radar"/></svg><h3>HC-SR04 Ultrasonic Sensor</h3><p>Measures distance to the water surface and helps calculate water level.</p></div>
     <div class="panel card"><svg class="icon"><use href="#rain"/></svg><h3>Raindrop Sensor</h3><p>Detects rainfall conditions in the surrounding environment.</p></div>
-    <div class="panel card"><svg class="icon"><use href="#bell"/></svg><h3>LCD, LEDs &amp; Buzzer</h3><p>Displays readings and provides local warning signals.</p></div>
+    <div class="panel card"><svg class="icon"><use href="#screen"/></svg><h3>LCD Display</h3><p>The LCD displays real-time water-level information.</p></div>
+    <div class="panel card"><svg class="icon"><use href="#led"/></svg><h3>LEDs</h3><p>LEDs indicate the flood status.</p></div>
+    <div class="panel card"><svg class="icon"><use href="#bell"/></svg><h3>Buzzer</h3><p>The buzzer provides an audible warning during danger conditions.</p></div>
   </div>
 </section>
 
 <section id="system" class="reveal">
-  <div class="heading"><small>System Operation</small><h2>How the System Works</h2><p>Step-by-step operation of the flood monitoring prototype</p></div>
-  <div class="grid flow">
-    <div class="panel card"><svg class="icon"><use href="#input"/></svg><h3>1. Sense</h3><p>Collect water level and rainfall readings.</p></div>
-    <div class="panel card"><svg class="icon"><use href="#chip"/></svg><h3>2. Process</h3><p>ESP32 evaluates the sensor readings.</p></div>
-    <div class="panel card"><svg class="icon"><use href="#status"/></svg><h3>3. Classify</h3><p>Identifies Safe, Warning or Critical status.</p></div>
-    <div class="panel card"><svg class="icon"><use href="#screen"/></svg><h3>4. Alert</h3><p>Updates LCD, LEDs and buzzer.</p></div>
-    <div class="panel card"><svg class="icon"><use href="#cloud"/></svg><h3>5. Notify</h3><p>Sends information to the IoT dashboard.</p></div>
+  <div class="heading"><small>System Operation</small><h2>How the System Works</h2><p>Tap any step to see the details</p></div>
+  <div class="steps">
+    <div class="panel card step">
+      <button type="button" aria-expanded="false"><svg class="icon"><use href="#input"/></svg><span>1. Sense – Data Collection</span><b>▾</b></button>
+      <div class="more"><div><p>The HC-SR04 ultrasonic sensor continuously measures the distance between the sensor and the water surface. The raindrop sensor detects the presence of rainfall. These readings help the system monitor changing environmental and water-level conditions.</p></div></div>
+    </div>
+    <div class="panel card step">
+      <button type="button" aria-expanded="false"><svg class="icon"><use href="#chip"/></svg><span>2. Process – Data Processing</span><b>▾</b></button>
+      <div class="more"><div><p>The collected sensor data is sent to the ESP32 microcontroller, which acts as the brain of the system. It processes the readings, calculates the water level and compares the values with predefined threshold limits.</p></div></div>
+    </div>
+    <div class="panel card step">
+      <button type="button" aria-expanded="false"><svg class="icon"><use href="#status"/></svg><span>3. Classify – Flood Level Detection</span><b>▾</b></button>
+      <div class="more"><div><p>Based on the measured water level, the ESP32 identifies three different conditions: Safe, Warning and Critical. This classification helps determine the severity of the rising water level and selects the appropriate response.</p></div></div>
+    </div>
+    <div class="panel card step">
+      <button type="button" aria-expanded="false"><svg class="icon"><use href="#screen"/></svg><span>4. Alert – Warning Generation</span><b>▾</b></button>
+      <div class="more"><div><p>According to the detected condition, the system activates the appropriate LED indicator and buzzer. The 16×2 LCD displays the water-level readings and current status, providing immediate information to nearby users.</p></div></div>
+    </div>
+    <div class="panel card step">
+      <button type="button" aria-expanded="false"><svg class="icon"><use href="#cloud"/></svg><span>5. Notify – Remote Monitoring</span><b>▾</b></button>
+      <div class="more"><div><p>Using the built-in Wi-Fi connectivity of the ESP32, the system sends monitoring information to the IoT dashboard. Users can remotely view available sensor readings and flood status through an internet-connected device.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -182,6 +214,10 @@ const observer = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
 }), { threshold: 0.05 });
 document.querySelectorAll(".reveal").forEach(s => observer.observe(s));
+
+document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+  b.setAttribute("aria-expanded", b.parentElement.classList.toggle("open"));
+}));
 
 // Animated background: glow, rain, ripples and waves
 const c = document.getElementById("bg"), x = c.getContext("2d");
